@@ -1,0 +1,518 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BB00000000000000000001 /* VZGlassesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000001 /* VZGlassesApp.swift */; };
+		BB00000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000002 /* ContentView.swift */; };
+		BB00000000000000000003 /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000003 /* AppViewModel.swift */; };
+		BB00000000000000000004 /* Command.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000004 /* Command.swift */; };
+		BB00000000000000000005 /* CommandRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000005 /* CommandRouter.swift */; };
+		BB00000000000000000006 /* URLCommandParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000006 /* URLCommandParser.swift */; };
+		BB00000000000000000007 /* DisplayConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000007 /* DisplayConstants.swift */; };
+		BB00000000000000000008 /* RenderState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000008 /* RenderState.swift */; };
+		BB00000000000000000009 /* BudgetTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000009 /* BudgetTracker.swift */; };
+		BB0000000000000000000A /* BackgroundRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000A /* BackgroundRenderer.swift */; };
+		BB0000000000000000000B /* CanvasBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000B /* CanvasBackend.swift */; };
+		BB0000000000000000000C /* Compositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000C /* Compositor.swift */; };
+		BB0000000000000000000D /* GlassesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000D /* GlassesController.swift */; };
+		BB0000000000000000000E /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000E /* Logger.swift */; };
+		BB0000000000000000000F /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000F /* AppStore.swift */; };
+		BB00000000000000000010 /* TextFileEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000010 /* TextFileEntry.swift */; };
+		BB00000000000000000011 /* TextSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000011 /* TextSettings.swift */; };
+		BB00000000000000000012 /* TextPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000012 /* TextPipeline.swift */; };
+		BB00000000000000000013 /* FileWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000013 /* FileWatcher.swift */; };
+		BB00000000000000000014 /* MarkdownLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000014 /* MarkdownLibrary.swift */; };
+		BB00000000000000000015 /* TextSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000015 /* TextSettingsStore.swift */; };
+		BB00000000000000000016 /* TimerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000016 /* TimerModel.swift */; };
+		BB00000000000000000017 /* TimerRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000017 /* TimerRuntime.swift */; };
+		BB00000000000000000018 /* TimerLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000018 /* TimerLibrary.swift */; };
+		BB00000000000000000019 /* TimerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000019 /* TimerEngine.swift */; };
+		BB0000000000000000001A /* TextColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000001A /* TextColumn.swift */; };
+		BB0000000000000000001B /* MarkdownColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000001B /* MarkdownColumn.swift */; };
+		BB0000000000000000001C /* TimersColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000001C /* TimersColumn.swift */; };
+		BB0000000000000000001D /* StatusColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000001D /* StatusColumn.swift */; };
+		BB00000000000000000020 /* BatteryMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000020 /* BatteryMonitor.swift */; };
+		BB00000000000000000021 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000021 /* Assets.xcassets */; };
+		BB00000000000000000000F1 /* UltraliteSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F0 /* UltraliteSDK.xcframework */; };
+		BB00000000000000000000F2 /* UltraliteSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = AA00000000000000000000F0 /* UltraliteSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D000000000000000000000C4 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				BB00000000000000000000F2 /* UltraliteSDK.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AA00000000000000000001 /* VZGlassesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VZGlassesApp.swift; sourceTree = "<group>"; };
+		AA00000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		AA00000000000000000003 /* AppViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppViewModel.swift; sourceTree = "<group>"; };
+		AA00000000000000000004 /* Command.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Command.swift; sourceTree = "<group>"; };
+		AA00000000000000000005 /* CommandRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandRouter.swift; sourceTree = "<group>"; };
+		AA00000000000000000006 /* URLCommandParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLCommandParser.swift; sourceTree = "<group>"; };
+		AA00000000000000000007 /* DisplayConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayConstants.swift; sourceTree = "<group>"; };
+		AA00000000000000000008 /* RenderState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderState.swift; sourceTree = "<group>"; };
+		AA00000000000000000009 /* BudgetTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetTracker.swift; sourceTree = "<group>"; };
+		AA0000000000000000000A /* BackgroundRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRenderer.swift; sourceTree = "<group>"; };
+		AA0000000000000000000B /* CanvasBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanvasBackend.swift; sourceTree = "<group>"; };
+		AA0000000000000000000C /* Compositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compositor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000D /* GlassesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesController.swift; sourceTree = "<group>"; };
+		AA0000000000000000000E /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		AA0000000000000000000F /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		AA00000000000000000010 /* TextFileEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFileEntry.swift; sourceTree = "<group>"; };
+		AA00000000000000000011 /* TextSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextSettings.swift; sourceTree = "<group>"; };
+		AA00000000000000000012 /* TextPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextPipeline.swift; sourceTree = "<group>"; };
+		AA00000000000000000013 /* FileWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileWatcher.swift; sourceTree = "<group>"; };
+		AA00000000000000000014 /* MarkdownLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownLibrary.swift; sourceTree = "<group>"; };
+		AA00000000000000000015 /* TextSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextSettingsStore.swift; sourceTree = "<group>"; };
+		AA00000000000000000016 /* TimerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerModel.swift; sourceTree = "<group>"; };
+		AA00000000000000000017 /* TimerRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerRuntime.swift; sourceTree = "<group>"; };
+		AA00000000000000000018 /* TimerLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerLibrary.swift; sourceTree = "<group>"; };
+		AA00000000000000000019 /* TimerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerEngine.swift; sourceTree = "<group>"; };
+		AA0000000000000000001A /* TextColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextColumn.swift; sourceTree = "<group>"; };
+		AA0000000000000000001B /* MarkdownColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownColumn.swift; sourceTree = "<group>"; };
+		AA0000000000000000001C /* TimersColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimersColumn.swift; sourceTree = "<group>"; };
+		AA0000000000000000001D /* StatusColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusColumn.swift; sourceTree = "<group>"; };
+		AA0000000000000000001E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000001F /* VZGlasses.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VZGlasses.entitlements; sourceTree = "<group>"; };
+		AA00000000000000000020 /* BatteryMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryMonitor.swift; sourceTree = "<group>"; };
+		AA00000000000000000000F0 /* UltraliteSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = UltraliteSDK.xcframework; sourceTree = SOURCE_ROOT; };
+		AA00000000000000000000F8 /* VZGlasses.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VZGlasses.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D000000000000000000000C2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB00000000000000000000F1 /* UltraliteSDK.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C000000000000000000000A0 = {
+			isa = PBXGroup;
+			children = (
+				C000000000000000000000A1 /* VZGlasses */,
+				AA00000000000000000000F0 /* UltraliteSDK.xcframework */,
+				C000000000000000000000A2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C000000000000000000000A1 /* VZGlasses */ = {
+			isa = PBXGroup;
+			children = (
+				C000000000000000000000B0 /* App */,
+				C000000000000000000000B1 /* Commands */,
+				C000000000000000000000B2 /* Glasses */,
+				C000000000000000000000B3 /* Logging */,
+				C000000000000000000000B4 /* Persistence */,
+				C000000000000000000000B5 /* Text */,
+				C000000000000000000000B6 /* Timers */,
+				C000000000000000000000B7 /* UI */,
+				C000000000000000000000A3 /* Resources */,
+			);
+			path = VZGlasses;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B0 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000001 /* VZGlassesApp.swift */,
+				AA00000000000000000002 /* ContentView.swift */,
+				AA00000000000000000003 /* AppViewModel.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B1 /* Commands */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000004 /* Command.swift */,
+				AA00000000000000000005 /* CommandRouter.swift */,
+				AA00000000000000000006 /* URLCommandParser.swift */,
+			);
+			path = Commands;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B2 /* Glasses */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000007 /* DisplayConstants.swift */,
+				AA00000000000000000008 /* RenderState.swift */,
+				AA00000000000000000009 /* BudgetTracker.swift */,
+				AA0000000000000000000A /* BackgroundRenderer.swift */,
+				AA0000000000000000000B /* CanvasBackend.swift */,
+				AA0000000000000000000C /* Compositor.swift */,
+				AA0000000000000000000D /* GlassesController.swift */,
+				AA00000000000000000020 /* BatteryMonitor.swift */,
+			);
+			path = Glasses;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B3 /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000E /* Logger.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B4 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000000F /* AppStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B5 /* Text */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000010 /* TextFileEntry.swift */,
+				AA00000000000000000011 /* TextSettings.swift */,
+				AA00000000000000000012 /* TextPipeline.swift */,
+				AA00000000000000000013 /* FileWatcher.swift */,
+				AA00000000000000000014 /* MarkdownLibrary.swift */,
+				AA00000000000000000015 /* TextSettingsStore.swift */,
+			);
+			path = Text;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B6 /* Timers */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000016 /* TimerModel.swift */,
+				AA00000000000000000017 /* TimerRuntime.swift */,
+				AA00000000000000000018 /* TimerLibrary.swift */,
+				AA00000000000000000019 /* TimerEngine.swift */,
+			);
+			path = Timers;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000B7 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000001A /* TextColumn.swift */,
+				AA0000000000000000001B /* MarkdownColumn.swift */,
+				AA0000000000000000001C /* TimersColumn.swift */,
+				AA0000000000000000001D /* StatusColumn.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000A3 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AA0000000000000000001E /* Info.plist */,
+				AA0000000000000000001F /* VZGlasses.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C000000000000000000000A2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA00000000000000000000F8 /* VZGlasses.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E000000000000000000000D0 /* VZGlasses */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E000000000000000000000D2 /* Build configuration list for PBXNativeTarget "VZGlasses" */;
+			buildPhases = (
+				D000000000000000000000C5 /* Fix UltraliteSDK Symlinks */,
+				D000000000000000000000C1 /* Sources */,
+				D000000000000000000000C2 /* Frameworks */,
+				D000000000000000000000C3 /* Resources */,
+				D000000000000000000000C4 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VZGlasses;
+			productName = VZGlasses;
+			productReference = AA00000000000000000000F8 /* VZGlasses.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E000000000000000000000D1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					E000000000000000000000D0 = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = E000000000000000000000D3 /* Build configuration list for PBXProject "VZGlasses" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C000000000000000000000A0;
+			productRefGroup = C000000000000000000000A2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E000000000000000000000D0 /* VZGlasses */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D000000000000000000000C3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		D000000000000000000000C5 /* Fix UltraliteSDK Symlinks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Fix UltraliteSDK Symlinks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Restore versioned-framework symlinks that unzip/git may have discarded.\nFDIR=\"${SRCROOT}/UltraliteSDK.xcframework/macos-arm64_x86_64/UltraliteSDK.framework\"\n[ -d \"${FDIR}\" ] || exit 0\nif [ -d \"${FDIR}/Versions/Current\" ] && [ ! -L \"${FDIR}/Versions/Current\" ]; then\n  rm -rf \"${FDIR}/Versions/Current\" && ln -sf A \"${FDIR}/Versions/Current\"\nfi\nfor name in Headers Modules Resources UltraliteSDK; do\n  T=\"${FDIR}/${name}\"\n  if [ -d \"${T}\" ] && [ ! -L \"${T}\" ]; then\n    rm -rf \"${T}\" && ln -sf \"Versions/Current/${name}\" \"${T}\"\n  fi\ndone\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D000000000000000000000C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB00000000000000000001 /* VZGlassesApp.swift in Sources */,
+				BB00000000000000000002 /* ContentView.swift in Sources */,
+				BB00000000000000000003 /* AppViewModel.swift in Sources */,
+				BB00000000000000000004 /* Command.swift in Sources */,
+				BB00000000000000000005 /* CommandRouter.swift in Sources */,
+				BB00000000000000000006 /* URLCommandParser.swift in Sources */,
+				BB00000000000000000007 /* DisplayConstants.swift in Sources */,
+				BB00000000000000000008 /* RenderState.swift in Sources */,
+				BB00000000000000000009 /* BudgetTracker.swift in Sources */,
+				BB0000000000000000000A /* BackgroundRenderer.swift in Sources */,
+				BB0000000000000000000B /* CanvasBackend.swift in Sources */,
+				BB0000000000000000000C /* Compositor.swift in Sources */,
+				BB0000000000000000000D /* GlassesController.swift in Sources */,
+				BB0000000000000000000E /* Logger.swift in Sources */,
+				BB0000000000000000000F /* AppStore.swift in Sources */,
+				BB00000000000000000010 /* TextFileEntry.swift in Sources */,
+				BB00000000000000000011 /* TextSettings.swift in Sources */,
+				BB00000000000000000012 /* TextPipeline.swift in Sources */,
+				BB00000000000000000013 /* FileWatcher.swift in Sources */,
+				BB00000000000000000014 /* MarkdownLibrary.swift in Sources */,
+				BB00000000000000000015 /* TextSettingsStore.swift in Sources */,
+				BB00000000000000000016 /* TimerModel.swift in Sources */,
+				BB00000000000000000017 /* TimerRuntime.swift in Sources */,
+				BB00000000000000000018 /* TimerLibrary.swift in Sources */,
+				BB00000000000000000019 /* TimerEngine.swift in Sources */,
+				BB0000000000000000001A /* TextColumn.swift in Sources */,
+				BB0000000000000000001B /* MarkdownColumn.swift in Sources */,
+				BB0000000000000000001C /* TimersColumn.swift in Sources */,
+				BB0000000000000000001D /* StatusColumn.swift in Sources */,
+				BB00000000000000000020 /* BatteryMonitor.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		E000000000000000000000D4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VZGlasses/Resources/VZGlasses.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VZGlasses/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vzglasses.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		E000000000000000000000D5 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VZGlasses/Resources/VZGlasses.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VZGlasses/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vzglasses.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E000000000000000000000D6 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E000000000000000000000D7 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E000000000000000000000D2 /* Build configuration list for PBXNativeTarget "VZGlasses" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E000000000000000000000D4 /* Debug */,
+				E000000000000000000000D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E000000000000000000000D3 /* Build configuration list for PBXProject "VZGlasses" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E000000000000000000000D6 /* Debug */,
+				E000000000000000000000D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = E000000000000000000000D1 /* Project object */;
+}

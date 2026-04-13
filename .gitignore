@@ -1,0 +1,42 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode build output / caches
+build/
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Local user-specific Xcode project state
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Distributable artifacts (rebuild locally)
+dist/
+*.app
+
+# Swift Package Manager
+Packages/
+Package.resolved
+.swiftpm/
+
+# Editors
+.idea/
+*.swp
+*~
+
+# Logs and runtime junk the app may write
+*.log
+*.tmp
+
+# Alfred workflow build scratch (the packaged .alfredworkflow is committed)
+alfred/_build/
