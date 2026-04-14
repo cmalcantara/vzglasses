@@ -8,11 +8,24 @@ An  native macOS companion app for the **Vuzix Z100** smart glasses for an augme
 
 VZGlasses runs as a single-window, four-column SwiftUI app. Every column writes into one shared compositor, so anything you put on the glasses (markdown, timers, border, status bar) layouts together without fighting for the canvas.
 
-**Text column** — a tiny markdown library on disk. Pick a `.md` file and the app paginates it for the glasses, with next/previous navigation, hot-reload on file changes, and a line-filter (e.g. only lines containing `#vz`).
+**Text column** — a tiny markdown library on disk. Pick a `.md` file and the app paginates it for the glasses, with next/previous navigation, optional hot-reload on file changes (`autoRefresh`), and two filter layers:
 
-**Markdown column** — show/hide text on the glasses, font + size + alignment + wrap mode + anchor, plus explicit Show/Hide border buttons. Live overlap warnings if your markdown collides with a timer overlay.
+- a **line-marker filter** (e.g. only lines containing `#vz`) — useful for tagging a subset of a larger note as "glasses-visible"
+- a **hide-completed-tasks** toggle that drops `- [x]` / `- [X]` lines (supporting `-`, `*`, `+` bullets with any leading whitespace) while keeping `- [ ]` lines visible, so a running task list shrinks as you tick things off
+
+Both filters compose, and either works on its own.
+
+**Markdown column** — show/hide text on the glasses, font + size + alignment + wrap mode + anchor, plus explicit Show/Hide border buttons. Live overlap warnings if your markdown collides with a timer overlay. The rendered text bitmap is sized with explicit top/bottom padding so descenders (`g`, `p`, `q`, `y`, `j`) can never be clipped — the layout engine matches the rasterizer pixel-for-pixel so stacked lines never collide either.
 
 **Timers column** — multiple named timers, each with their own duration, anchor, font, and popup schedules (one-shot at `T-N` seconds, or recurring every `M:SS`). Per-timer **Start / Pause / Reset** buttons, a preview mode that draws on the glasses without starting the clock, and a tiny budget tracker that warns when you exceed the recommended slot count.
+
+Each timer also has a **Sync markdown** toggle. When on, the timer drives the markdown text's visibility like a second overlay:
+
+- text is hidden during the run (between popups)
+- text appears whenever the timer's start-overlay or any popup window is showing
+- text stays latched visible once the timer reaches zero, until you reset or stop it
+
+Multiple sync-enabled timers OR together — text is visible if *any* of them is in an overlay window — so short popup intervals across several timers don't fight each other. Timers without the toggle leave the text alone and the user controls it manually.
 
 **Status column** — Bluetooth scan/connect, brightness slider, and an **intelligent battery monitor**:
 
@@ -119,9 +132,11 @@ docs/                       Screenshots
 
 A few non-obvious calls that shaped the code:
 
-**Single Compositor, single source of truth.** Every subsystem (markdown, timers, border, status) writes into a shared `RenderState` and calls `markDirty()`. A 15 Hz coalesced flush turns that state into a sequence of `DrawOp`s by way of a pure `BackgroundRenderer`, which the `Compositor` then drives onto the SDK canvas. This is the only place that touches `canvas.drawStaticText` / `clear`. Subsystems never race the canvas because there is exactly one writer.
+**Single Compositor, single source of truth.** Every subsystem (markdown, timers, border, status) writes into a shared `RenderState` and calls `markDirty()`. A 15 Hz coalesced flush turns that state into a sequence of `DrawOp`s by way of a pure `BackgroundRenderer`, which the `Compositor` then drives onto the SDK canvas. This is the only place that touches the SDK canvas. Subsystems never race because there is exactly one writer.
 
 **Pure renderer / impure compositor.** `BackgroundRenderer` takes `RenderState` in and returns `(ops, regions, warnings)` out — no I/O, no SDK calls, fully testable. The compositor is the dirty layer: it diffs against the previous frame, owns the canvas, and feeds the backend. Separating these means overlap detection ("timer X overlaps the markdown block") is a free side-effect of layout rather than a second pass.
+
+**We rasterize text ourselves, not through `drawStaticText`.** The Ultralite SDK's `drawStaticText` internally tight-crops its glyph bitmap to the boundingRect, which clips descenders (`g`, `p`, `q`, `y`, `j`) no matter what paragraph-style leading you pass. `LiveCanvasBackend.drawText` bypasses it: it draws the `NSAttributedString` into its own flipped `CGContext` sized as `ascender + |descender| + leading + topPad + bottomPad` (with `bottomPad = max(6, ceil(-descender) + 2)`), then ships the `CGImage` via `canvas.drawBackground(image:x:y:)`. The result is transparent outside the glyph so it composites over other elements. **`BackgroundRenderer` must stay in lock-step:** its `metricHeight = ceil(ascender - descender + leading) + 10` mirrors the bitmap height exactly, so stacked markdown lines don't overlap the rasterized pixels above/below them.
 
 **`CanvasBackend` protocol.** The compositor talks to the glasses through a protocol with two implementations: `LiveCanvasBackend` (wraps the real `UltraliteSDK.Canvas`) and `NoopCanvasBackend` (used when the SDK isn't linked or no device is connected). This is what lets the app build and run on a Mac that has never seen a Z100 — every UI control still works, the renderer still computes ops, the logs still flow.
 
@@ -130,6 +145,10 @@ A few non-obvious calls that shaped the code:
 **Combine `objectWillChange` forwarding.** `AppViewModel` owns five nested `ObservableObject`s (glasses, markdown, timers, text settings, battery). SwiftUI views observe `vm`, not the children, so changes to a nested timer's `remaining` wouldn't redraw without a forwarder. Each child's `objectWillChange` is sinked into the parent's `objectWillChange.send()`, dispatched on main. `TimerLibrary` does the same trick one layer down, forwarding each `TimerRuntime`'s changes up to itself, so the per-timer 1 Hz tick reaches SwiftUI through one chain.
 
 **Single 1 Hz heartbeat for all timers.** `TimerEngine` aligns its first tick to the next whole second, then runs one repeating `Timer` that walks every running runtime in lockstep. Every visible timer ticks on the same second, popups fire predictably, and there's only one wakeup per second regardless of how many timers exist.
+
+**One authoritative `syncMarkdown()` pass per tick.** An earlier version embedded `md.visible` writes inside `updateRunning(_:)`, so every runtime's tick wrote the markdown state independently. With multiple sync-enabled timers (or one timer with short, close-packed popups) adjacent ticks would flip visibility back and forth on consecutive frames, producing a strobe instead of a synced show/hide. The fix is an aggregator: after the per-runtime pass, `TimerEngine.tick()` calls `syncMarkdown()` exactly once, which ORs all sync-enabled runtimes' `visibleOnGlasses` flags and latches on any `remaining == 0`. Imperative state transitions (`startTimer`, `pauseTimer`, …) also call `syncMarkdown()` at the end, so the invariant "text visibility = aggregate of sync-enabled timer overlays" holds continuously. Writes are idempotent — only touch `md.visible` when the desired value differs.
+
+**`@Published` sinks must hop to the main runloop before reading back `self`.** This one cost an afternoon. `@Published` emits its new value *in `willSet`* — that is, **before** the stored property has been updated. A synchronous Combine sink that calls back into `self.pushToCompositor()` and reads `self.visible` inside it will see the **stale** value, silently stamping the old state into the compositor on every flip. Symptom: `TimerEngine.syncMarkdown()` sets `md.visible = false`, the publisher fires, the sink reads `self.visible` (still `true`), and pushes `true` back into `RenderState.markdown.visible` — so the text never hides. The fix in `MarkdownLibrary.observe()` is to add `.receive(on: DispatchQueue.main)` to every sink that reads back `self.*` state (`$visible`, `$filterMarker`, `$linesPerPage`, `$pageIndex`, `$hideCompletedTasks`, `$selectedID`). The main-runloop hop defers the callback until after `didSet` completes, so `self.*` returns the fresh value. Any future `@Published` + sink + `self` pattern in this codebase needs the same hop.
 
 **Persisted state vs. runtime state.** `AppStore` only stores user *configuration* — file registry, timer registry, formatting settings, last brightness, etc. — in `state.json`. Runtime state (current page, visible-on-glasses, battery samples) lives elsewhere. Battery history specifically goes to its own `battery.json` so a long discharge log can't bloat the main settings file. The Alfred workflow reads `state.json` for live timer names without needing any IPC.
 
