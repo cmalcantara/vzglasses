@@ -33,6 +33,11 @@ public struct TimerConfig: Codable, Identifiable, Equatable {
     /// before auto-hiding until a popup fires. (2 / 5 / 10 from the spec.)
     public var startOverlaySeconds: Int
     public var popups: [PopupSchedule]
+    /// When true, running this timer coordinates the markdown text layer:
+    /// text is hidden while the timer is running, is shown during timer popup
+    /// windows (and the start overlay window), and latches on permanently
+    /// when the timer reaches zero.
+    public var syncMarkdown: Bool
 
     public init(
         id: UUID = UUID(),
@@ -44,7 +49,8 @@ public struct TimerConfig: Codable, Identifiable, Equatable {
         fontSize: Int = 36,
         color: InkColor = .white,
         startOverlaySeconds: Int = 5,
-        popups: [PopupSchedule] = []
+        popups: [PopupSchedule] = [],
+        syncMarkdown: Bool = false
     ) {
         self.id = id
         self.name = name
@@ -56,6 +62,27 @@ public struct TimerConfig: Codable, Identifiable, Equatable {
         self.color = color
         self.startOverlaySeconds = startOverlaySeconds
         self.popups = popups
+        self.syncMarkdown = syncMarkdown
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, showName, durationSeconds, anchor, fontFamily,
+             fontSize, color, startOverlaySeconds, popups, syncMarkdown
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.id = try c.decode(UUID.self, forKey: .id)
+        self.name = try c.decode(String.self, forKey: .name)
+        self.showName = try c.decodeIfPresent(Bool.self, forKey: .showName) ?? true
+        self.durationSeconds = try c.decode(Int.self, forKey: .durationSeconds)
+        self.anchor = try c.decode(AnchorPoint.self, forKey: .anchor)
+        self.fontFamily = try c.decode(String.self, forKey: .fontFamily)
+        self.fontSize = try c.decode(Int.self, forKey: .fontSize)
+        self.color = try c.decode(InkColor.self, forKey: .color)
+        self.startOverlaySeconds = try c.decodeIfPresent(Int.self, forKey: .startOverlaySeconds) ?? 5
+        self.popups = try c.decodeIfPresent([PopupSchedule].self, forKey: .popups) ?? []
+        self.syncMarkdown = try c.decodeIfPresent(Bool.self, forKey: .syncMarkdown) ?? false
     }
 
     public static func formatRemaining(_ seconds: Int) -> String {

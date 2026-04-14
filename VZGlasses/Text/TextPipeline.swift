@@ -6,20 +6,41 @@ public enum TextPipeline {
     /// Strip a marker token from each line that contains it; lines without the
     /// marker are dropped if a non-empty marker is supplied. Whitespace around
     /// the marker is collapsed. Empty marker = passthrough (no filter).
-    public static func filter(rawLines: [String], marker: String) -> [String] {
+    /// When `hideCompletedTasks` is true, any line containing `- [x]` (case
+    /// insensitive) is dropped even if the marker matches; `- [ ]` lines are
+    /// preserved.
+    public static func filter(
+        rawLines: [String],
+        marker: String,
+        hideCompletedTasks: Bool = false
+    ) -> [String] {
         let trimmedMarker = marker.trimmingCharacters(in: .whitespaces)
-        guard !trimmedMarker.isEmpty else { return rawLines }
+        let markerEmpty = trimmedMarker.isEmpty
         return rawLines.compactMap { line -> String? in
+            if hideCompletedTasks && isCompletedTask(line) { return nil }
+            if markerEmpty { return line }
             guard line.contains(trimmedMarker) else { return nil }
-            // Strip the marker (any occurrence) and any trailing whitespace it leaves.
             var stripped = line.replacingOccurrences(of: trimmedMarker, with: "")
-            // Collapse double spaces left behind.
             while stripped.contains("  ") {
                 stripped = stripped.replacingOccurrences(of: "  ", with: " ")
             }
             stripped = stripped.trimmingCharacters(in: .whitespaces)
             return stripped
         }
+    }
+
+    /// True for a markdown checkbox line whose box is checked, e.g. `- [x] foo`
+    /// or `* [X] foo`. Leading whitespace and list bullet variants are tolerated.
+    public static func isCompletedTask(_ line: String) -> Bool {
+        let trimmed = line.drop(while: { $0 == " " || $0 == "\t" })
+        guard let first = trimmed.first, first == "-" || first == "*" || first == "+" else {
+            return false
+        }
+        let afterBullet = trimmed.dropFirst().drop(while: { $0 == " " })
+        guard afterBullet.hasPrefix("[") else { return false }
+        let inside = afterBullet.dropFirst()
+        guard let mark = inside.first, inside.dropFirst().first == "]" else { return false }
+        return mark == "x" || mark == "X"
     }
 
     /// Slice an array of lines into pages of `linesPerPage`. Pagination is

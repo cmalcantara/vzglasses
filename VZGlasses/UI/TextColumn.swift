@@ -85,6 +85,10 @@ struct TextColumn: View {
                 ))
                 .textFieldStyle(.roundedBorder)
             }
+            Toggle("Hide completed tasks (- [x])", isOn: Binding(
+                get: { vm.markdown.hideCompletedTasks },
+                set: { vm.markdown.hideCompletedTasks = $0; vm.markdown.persist() }
+            ))
             HStack {
                 Button(action: { vm.markdown.previousPage() }) {
                     Label("Prev", systemImage: "chevron.left")

@@ -111,7 +111,11 @@ public enum BackgroundRenderer {
 
         // Measure each line's height. Floor at font metric height so descenders
         // (g, p, q, y) aren't clipped by tight boundingRect results.
-        let metricHeight = ceil(font.ascender - font.descender + font.leading) + 2
+        // Keep this in lock-step with LiveCanvasBackend.drawText's bitmap
+        // height so layout doesn't pack lines tighter than the rasterized
+        // bitmaps actually are (otherwise descenders of line N would overlap
+        // the ascender box of line N+1 when composited).
+        let metricHeight = ceil(font.ascender - font.descender + font.leading) + 10
         let lineHeights: [CGFloat] = displayLines.map { line in
             let attr = NSAttributedString(string: line.isEmpty ? " " : line, attributes: [.font: font])
             let r = attr.boundingRect(
@@ -173,9 +177,13 @@ public enum BackgroundRenderer {
             options: [.usesLineFragmentOrigin, .usesFontLeading],
             context: nil
         )
-        let metricHeight = ceil(font.ascender - font.descender + font.leading) + 2
+        // Keep this in lock-step with LiveCanvasBackend.drawText's bitmap
+        // height so layout doesn't pack lines tighter than the rasterized
+        // bitmaps actually are (otherwise descenders of line N would overlap
+        // the ascender box of line N+1 when composited).
+        let metricHeight = ceil(font.ascender - font.descender + font.leading) + 10
         let height = max(ceil(bounds.height), metricHeight)
-        let size = CGSize(width: ceil(bounds.width) + 8, height: height + 4)
+        let size = CGSize(width: ceil(bounds.width) + 8, height: height + 6)
         let rect = o.anchor.place(size: size, in: Display.bounds.insetBy(dx: 8, dy: 8))
         let op = DrawOp(kind: .drawText(o.label,
                                         fontFamily: o.fontFamily,

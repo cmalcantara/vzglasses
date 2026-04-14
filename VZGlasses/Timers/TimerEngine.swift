@@ -7,6 +7,7 @@ import Combine
 public final class TimerEngine: ObservableObject {
     public let library: TimerLibrary
     public weak var compositor: Compositor?
+    public weak var markdownLibrary: MarkdownLibrary?
     public let logger: Logger
 
     private var heartbeat: Timer?
@@ -46,6 +47,7 @@ public final class TimerEngine: ObservableObject {
         rt.startedAt = Date()
         rt.state = .running
         rt.visibleOnGlasses = true
+        syncMarkdown()
         logger.info("Timer", "Start \(rt.config.name) (\(rt.config.durationSeconds)s)")
         pushOverlays()
     }
@@ -55,6 +57,7 @@ public final class TimerEngine: ObservableObject {
         rt.state = .stopped
         rt.visibleOnGlasses = false
         rt.reset()
+        syncMarkdown()
         logger.info("Timer", "Stop \(rt.config.name)")
         pushOverlays()
     }
@@ -63,6 +66,7 @@ public final class TimerEngine: ObservableObject {
         guard let rt = library.find(id), rt.state == .running else { return }
         rt.state = .paused
         rt.startedAt = nil
+        syncMarkdown()
         logger.info("Timer", "Pause \(rt.config.name) at \(rt.remaining)s")
         pushOverlays()
     }
@@ -73,6 +77,7 @@ public final class TimerEngine: ObservableObject {
         rt.startedAt = Date().addingTimeInterval(-TimeInterval(elapsedBefore))
         rt.state = .running
         rt.visibleOnGlasses = true
+        syncMarkdown()
         logger.info("Timer", "Resume \(rt.config.name) from \(rt.remaining)s")
         pushOverlays()
     }
@@ -82,6 +87,7 @@ public final class TimerEngine: ObservableObject {
         rt.state = .stopped
         rt.visibleOnGlasses = false
         rt.reset()
+        syncMarkdown()
         logger.info("Timer", "Reset \(rt.config.name)")
         pushOverlays()
     }
@@ -116,6 +122,12 @@ public final class TimerEngine: ObservableObject {
                 continue
             }
         }
+        // One authoritative write of markdown.visible per tick, computed from
+        // the aggregate of all sync-enabled runtimes. Doing this inside the
+        // per-runtime updateRunning() caused races when multiple timers —
+        // or a single timer with short popup intervals — flipped visibility
+        // on adjacent frames, producing alternating rather than synced text.
+        if changed { syncMarkdown() }
         if changed { pushOverlays() }
     }
 
@@ -164,6 +176,52 @@ public final class TimerEngine: ObservableObject {
         rt.visibleOnGlasses = shouldShow
         let valueChanged = (newRemaining != prevRemaining) && shouldShow
         return visibilityChanged || valueChanged
+    }
+
+    /// Compute the desired `markdown.visible` from the set of sync-enabled
+    /// runtimes and write it exactly once. The rules are:
+    ///
+    ///   - If no sync-enabled timer is running or paused, do nothing (the user
+    ///     controls the text manually).
+    ///   - If any sync-enabled timer has reached zero (latched), text is
+    ///     visible — and stays visible until that timer is reset or stopped.
+    ///   - Otherwise, text is visible iff at least one sync-enabled running
+    ///     timer is currently showing its overlay (start-overlay window or
+    ///     popup window). Text is hidden when every sync-enabled timer is
+    ///     between popups.
+    ///
+    /// Writes are idempotent (we only touch `md.visible` when it would change)
+    /// so Combine's `removeDuplicates` doesn't need to catch spurious flips.
+    public func syncMarkdown() {
+        guard let md = markdownLibrary else { return }
+        var anyActive = false
+        var anyLatched = false
+        var anyOverlayVisible = false
+        for rt in library.runtimes where rt.config.syncMarkdown {
+            switch rt.state {
+            case .running:
+                anyActive = true
+                if rt.remaining == 0 {
+                    anyLatched = true
+                } else if rt.visibleOnGlasses {
+                    anyOverlayVisible = true
+                }
+            case .paused:
+                anyActive = true
+                // Paused timers do not flip text state; we keep whatever
+                // the most-recent running tick decided. Treat a paused
+                // timer as "currently showing" iff it was visible at pause
+                // so the text doesn't blink when the user pauses mid-popup.
+                if rt.visibleOnGlasses { anyOverlayVisible = true }
+            case .stopped, .preview:
+                continue
+            }
+        }
+        guard anyActive else { return }
+        let desired: Bool = anyLatched ? true : anyOverlayVisible
+        if md.visible != desired {
+            md.visible = desired
+        }
     }
 
     // MARK: Overlay push

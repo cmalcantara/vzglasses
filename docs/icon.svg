@@ -1,144 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <!-- Deep space radial -->
-    <radialGradient id="space" cx="50%" cy="40%" r="75%">
-      <stop offset="0%"  stop-color="#1a2a55"/>
-      <stop offset="35%" stop-color="#0a1230"/>
-      <stop offset="100%" stop-color="#02030c"/>
+    <radialGradient id="space" cx="50%" cy="45%" r="75%">
+      <stop offset="0%"  stop-color="#11214a"/>
+      <stop offset="55%" stop-color="#060a1c"/>
+      <stop offset="100%" stop-color="#02030a"/>
     </radialGradient>
-
-    <!-- Subtle nebula wisp -->
-    <radialGradient id="nebula" cx="30%" cy="70%" r="55%">
-      <stop offset="0%"  stop-color="#7a3aa8" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#3a1a5a" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="nebula2" cx="78%" cy="22%" r="45%">
-      <stop offset="0%"  stop-color="#1a8fd1" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Lens glow gradient (cyan core, fades to transparent) -->
-    <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%"   stop-color="#d4faff" stop-opacity="1"/>
-      <stop offset="25%"  stop-color="#7be4ff" stop-opacity="0.95"/>
-      <stop offset="55%"  stop-color="#2db8ff" stop-opacity="0.7"/>
-      <stop offset="85%"  stop-color="#0a4d99" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Right lens dim fill (so it reads as glass, not a hole) -->
-    <radialGradient id="lensDim" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#0e1a30" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#02030c" stop-opacity="0.95"/>
-    </radialGradient>
-
-    <!-- Outer halo bleed for the lit lens -->
-    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="22" result="b1"/>
-      <feMerge>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <clipPath id="iconClip">
+    <clipPath id="clip">
       <rect x="0" y="0" width="1024" height="1024" rx="180" ry="180"/>
     </clipPath>
   </defs>
-
-  <!-- Rounded-square icon canvas -->
-  <g clip-path="url(#iconClip)">
-
-    <!-- Space background -->
+  <g clip-path="url(#clip)">
     <rect width="1024" height="1024" fill="url(#space)"/>
-    <rect width="1024" height="1024" fill="url(#nebula)"/>
-    <rect width="1024" height="1024" fill="url(#nebula2)"/>
-
-    <!-- Stars: scattered specks of varying size/brightness -->
     <g fill="#ffffff">
-      <circle cx="80"  cy="120" r="2.2" opacity="0.9"/>
-      <circle cx="150" cy="60"  r="1.4" opacity="0.7"/>
-      <circle cx="220" cy="180" r="1.8" opacity="0.85"/>
-      <circle cx="320" cy="90"  r="2.6" opacity="0.95"/>
-      <circle cx="410" cy="160" r="1.2" opacity="0.6"/>
-      <circle cx="500" cy="70"  r="1.6" opacity="0.75"/>
-      <circle cx="600" cy="140" r="2.0" opacity="0.85"/>
-      <circle cx="690" cy="80"  r="1.4" opacity="0.7"/>
-      <circle cx="780" cy="170" r="2.4" opacity="0.9"/>
-      <circle cx="870" cy="100" r="1.6" opacity="0.75"/>
-      <circle cx="950" cy="220" r="2.2" opacity="0.9"/>
-      <circle cx="60"  cy="320" r="1.8" opacity="0.8"/>
-      <circle cx="170" cy="420" r="1.2" opacity="0.6"/>
-      <circle cx="260" cy="300" r="2.0" opacity="0.85"/>
-      <circle cx="380" cy="380" r="1.4" opacity="0.7"/>
-      <circle cx="470" cy="280" r="2.6" opacity="0.95"/>
-      <circle cx="570" cy="380" r="1.6" opacity="0.75"/>
-      <circle cx="690" cy="300" r="1.2" opacity="0.65"/>
-      <circle cx="810" cy="380" r="2.2" opacity="0.9"/>
-      <circle cx="920" cy="320" r="1.8" opacity="0.8"/>
-      <circle cx="100" cy="540" r="1.4" opacity="0.7"/>
-      <circle cx="220" cy="660" r="2.0" opacity="0.85"/>
-      <circle cx="340" cy="600" r="1.6" opacity="0.75"/>
-      <circle cx="800" cy="580" r="1.4" opacity="0.7"/>
-      <circle cx="900" cy="640" r="2.2" opacity="0.9"/>
-      <circle cx="60"  cy="780" r="1.8" opacity="0.8"/>
-      <circle cx="180" cy="860" r="1.4" opacity="0.7"/>
-      <circle cx="290" cy="820" r="2.4" opacity="0.9"/>
-      <circle cx="410" cy="900" r="1.6" opacity="0.75"/>
-      <circle cx="530" cy="820" r="2.0" opacity="0.85"/>
-      <circle cx="650" cy="900" r="1.4" opacity="0.7"/>
-      <circle cx="770" cy="850" r="2.2" opacity="0.9"/>
-      <circle cx="880" cy="780" r="1.6" opacity="0.75"/>
-      <circle cx="970" cy="880" r="2.6" opacity="0.95"/>
-      <!-- A few bigger "twinkling" stars -->
-      <circle cx="240" cy="240" r="3.2" opacity="1"/>
-      <circle cx="780" cy="500" r="3.0" opacity="0.95"/>
-      <circle cx="120" cy="700" r="2.8" opacity="0.95"/>
+      <circle cx="60"  cy="90"  r="2.0" opacity="0.85"/>
+      <circle cx="140" cy="180" r="1.4" opacity="0.7"/>
+      <circle cx="230" cy="70"  r="2.4" opacity="0.95"/>
+      <circle cx="330" cy="150" r="1.2" opacity="0.6"/>
+      <circle cx="430" cy="60"  r="1.8" opacity="0.8"/>
+      <circle cx="520" cy="170" r="2.2" opacity="0.9"/>
+      <circle cx="620" cy="90"  r="1.4" opacity="0.7"/>
+      <circle cx="720" cy="180" r="2.0" opacity="0.85"/>
+      <circle cx="820" cy="70"  r="2.6" opacity="0.95"/>
+      <circle cx="920" cy="160" r="1.6" opacity="0.75"/>
+      <circle cx="80"  cy="280" r="1.8" opacity="0.8"/>
+      <circle cx="180" cy="370" r="2.2" opacity="0.9"/>
+      <circle cx="880" cy="320" r="1.4" opacity="0.7"/>
+      <circle cx="960" cy="420" r="2.0" opacity="0.85"/>
+      <circle cx="50"  cy="520" r="1.6" opacity="0.75"/>
+      <circle cx="970" cy="560" r="2.4" opacity="0.9"/>
+      <circle cx="90"  cy="700" r="1.8" opacity="0.8"/>
+      <circle cx="940" cy="720" r="1.4" opacity="0.7"/>
+      <circle cx="60"  cy="860" r="2.2" opacity="0.9"/>
+      <circle cx="170" cy="940" r="1.6" opacity="0.75"/>
+      <circle cx="280" cy="880" r="2.0" opacity="0.85"/>
+      <circle cx="400" cy="950" r="1.4" opacity="0.7"/>
+      <circle cx="520" cy="880" r="2.4" opacity="0.9"/>
+      <circle cx="640" cy="960" r="1.8" opacity="0.8"/>
+      <circle cx="760" cy="880" r="1.6" opacity="0.75"/>
+      <circle cx="880" cy="940" r="2.2" opacity="0.9"/>
+      <circle cx="980" cy="860" r="1.4" opacity="0.7"/>
+      <circle cx="260" cy="260" r="3.0" opacity="1"/>
+      <circle cx="780" cy="250" r="2.8" opacity="0.95"/>
+      <circle cx="310" cy="780" r="2.8" opacity="0.95"/>
+      <circle cx="720" cy="800" r="3.0" opacity="1"/>
     </g>
-
-    <!--
-      Glasses geometry.
-      Two lenses. The viewer-left lens (left side of the image) glows.
-      Frame is matte black with a subtle inner highlight to read on dark bg.
-    -->
-
-    <!-- Outer halo bloom for the lit lens (drawn first, behind the frame) -->
-    <g filter="url(#bloom)">
-      <circle cx="350" cy="540" r="220" fill="url(#lensGlow)"/>
-    </g>
-
-    <!-- Right (dim) lens fill -->
-    <circle cx="674" cy="540" r="180" fill="url(#lensDim)"/>
-
-    <!-- Lit lens fill on top of bloom for crisp core -->
-    <circle cx="350" cy="540" r="180" fill="url(#lensGlow)"/>
-
-    <!-- Frame: lenses + bridge + temples -->
-    <g fill="none" stroke="#0a0a0a" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Lens rings -->
-      <circle cx="350" cy="540" r="180" stroke-width="34"/>
-      <circle cx="674" cy="540" r="180" stroke-width="34"/>
-
-      <!-- Subtle inner rim highlight so the black reads on dark space -->
-      <circle cx="350" cy="540" r="196" stroke="#1a1f2e" stroke-width="3" opacity="0.9"/>
-      <circle cx="674" cy="540" r="196" stroke="#1a1f2e" stroke-width="3" opacity="0.9"/>
-
-      <!-- Bridge -->
-      <path d="M 525 525 Q 512 500 499 525" stroke-width="22"/>
-
-      <!-- Temple stubs -->
-      <path d="M 178 510 Q 130 500 90 530" stroke-width="22"/>
-      <path d="M 846 510 Q 894 500 934 530"  stroke-width="22"/>
-    </g>
-
-    <!-- Specular highlight on the lit lens (eye-side glint) -->
-    <ellipse cx="290" cy="470" rx="48" ry="22" fill="#ffffff" opacity="0.55"/>
-    <ellipse cx="270" cy="455" rx="14" ry="6"  fill="#ffffff" opacity="0.9"/>
-
-    <!-- Tiny bottom-right glint on lit lens for depth -->
-    <circle cx="430" cy="640" r="10" fill="#bff3ff" opacity="0.7"/>
+    <circle cx="512" cy="512" r="300" fill="#050505" stroke="#1a1a1a" stroke-width="6"/>
+    <text x="512" y="512"
+          font-family="Helvetica, Arial, sans-serif"
+          font-size="240"
+          font-weight="800"
+          fill="#22ee55"
+          text-anchor="middle"
+          dominant-baseline="central"
+          letter-spacing="6">VZG</text>
   </g>
 </svg>

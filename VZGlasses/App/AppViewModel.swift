@@ -37,6 +37,7 @@ public final class AppViewModel: ObservableObject {
         md.compositor = g.compositor
         md.glasses = g
         te.compositor = g.compositor
+        te.markdownLibrary = md
         ts.library = md
 
         // Forward nested objectWillChange so SwiftUI views observing AppViewModel

@@ -97,6 +97,8 @@ struct TimersColumn: View {
                     .textFieldStyle(.roundedBorder)
             }
             Toggle("Show name beside timer", isOn: bindingForShowName(rt))
+            Toggle("Sync markdown (hide during run, show on popup, stay visible at end)",
+                   isOn: bindingForSyncMarkdown(rt))
 
             HStack {
                 Text("Duration").frame(width: 70, alignment: .leading)
@@ -243,6 +245,10 @@ struct TimersColumn: View {
     private func bindingForStartOverlay(_ rt: TimerRuntime) -> Binding<Int> {
         Binding(get: { rt.config.startOverlaySeconds },
                 set: { v in vm.timers.updateConfig(rt.id) { $0.startOverlaySeconds = v } })
+    }
+    private func bindingForSyncMarkdown(_ rt: TimerRuntime) -> Binding<Bool> {
+        Binding(get: { rt.config.syncMarkdown },
+                set: { v in vm.timers.updateConfig(rt.id) { $0.syncMarkdown = v } })
     }
 }
 

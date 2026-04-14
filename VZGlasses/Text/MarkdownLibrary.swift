@@ -14,6 +14,7 @@ public final class MarkdownLibrary: ObservableObject {
     @Published public var pageIndex: Int = 0
     @Published public var linesPerPage: Int = 6
     @Published public var filterMarker: String = ""
+    @Published public var hideCompletedTasks: Bool = false
     @Published public var autoRefresh: Bool = true
     @Published public var visible: Bool = false
 
@@ -31,24 +32,43 @@ public final class MarkdownLibrary: ObservableObject {
     }
 
     private func observe() {
+        // NOTE: every sink below calls a method that reads `self.<property>`.
+        // `@Published` emits its new value *in willSet* — that is, BEFORE the
+        // stored property has been updated — so a synchronous sink that reads
+        // `self.visible`, `self.filterMarker`, etc., gets the STALE value,
+        // silently stamping the old state back into the compositor. The
+        // `.receive(on: DispatchQueue.main)` hop defers the callback to the
+        // next main runloop iteration, by which point didSet has completed
+        // and `self.*` returns the fresh value. This specifically fixes
+        // "text visibility keeps reverting" when TimerEngine sync toggles it.
         $linesPerPage
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.repaginate() }
             .store(in: &bag)
         $filterMarker
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in self?.refilter() }
+            .store(in: &bag)
+        $hideCompletedTasks
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.refilter() }
             .store(in: &bag)
         $pageIndex
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.pushToCompositor() }
             .store(in: &bag)
         $visible
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in self?.pushToCompositor() }
             .store(in: &bag)
         $selectedID
             .removeDuplicates()
+            .receive(on: DispatchQueue.main)
             .sink { [weak self] id in self?.handleSelectionChanged(id) }
             .store(in: &bag)
     }
@@ -59,6 +79,7 @@ public final class MarkdownLibrary: ObservableObject {
         self.selectedID = s.selectedFileID
         self.linesPerPage = s.linesPerPage
         self.filterMarker = s.lineFilterMarker
+        self.hideCompletedTasks = s.hideCompletedTasks
         self.autoRefresh = s.autoRefresh
         self.pageIndex = s.currentPage
     }
@@ -69,6 +90,7 @@ public final class MarkdownLibrary: ObservableObject {
             st.selectedFileID = self.selectedID
             st.linesPerPage = self.linesPerPage
             st.lineFilterMarker = self.filterMarker
+            st.hideCompletedTasks = self.hideCompletedTasks
             st.autoRefresh = self.autoRefresh
             st.currentPage = self.pageIndex
         }
@@ -127,7 +149,11 @@ public final class MarkdownLibrary: ObservableObject {
     }
 
     public func refilter() {
-        filteredLines = TextPipeline.filter(rawLines: rawLines, marker: filterMarker)
+        filteredLines = TextPipeline.filter(
+            rawLines: rawLines,
+            marker: filterMarker,
+            hideCompletedTasks: hideCompletedTasks
+        )
         repaginate()
     }
 

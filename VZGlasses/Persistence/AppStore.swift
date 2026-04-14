@@ -14,6 +14,7 @@ public struct PersistedState: Codable, Equatable {
     public var autoRefresh: Bool = true
     public var linesPerPage: Int = 6
     public var lineFilterMarker: String = ""
+    public var hideCompletedTasks: Bool = false
     public var currentPage: Int = 0
 
     public init() {}
